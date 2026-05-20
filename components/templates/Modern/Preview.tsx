@@ -6,7 +6,7 @@ export function ModernPreview({ cv, theme }: TemplateProps) {
   const name = fullName(personal.lastName, personal.firstName) || "Vezetéknév Keresztnév";
 
   return (
-    <article className="grid grid-cols-[34%_66%] bg-white text-[11px] leading-relaxed text-zinc-900">
+    <article className="grid min-h-[1123px] grid-cols-[34%_66%] bg-white text-[11px] leading-relaxed text-zinc-900" style={{ aspectRatio: "210 / 297" }}>
       <aside
         className="p-8 text-white"
         style={{ backgroundColor: theme.accent }}

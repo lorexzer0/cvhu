@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, FileDown, Lock, Sparkles } from "lucide-react";
-import { templates, templateIds } from "@/components/templates/registry";
+import { templates } from "@/components/templates/registry";
 import { TemplateThumb } from "@/components/site/TemplateThumb";
 import { Faq } from "@/components/site/Faq";
 import { getSample } from "@/lib/samples";
@@ -41,11 +41,11 @@ const benefits = [
   },
 ];
 
-const samplesByTemplate = {
-  klasszikus: { sampleId: "marketing" as const, accent: "#7f1d1d" },
-  modern: { sampleId: "it" as const, accent: "#1e3a8a" },
-  minimal: { sampleId: "fris-diplomas" as const, accent: "#0f766e" },
-};
+const featured = [
+  { templateId: "kreativ" as const, sampleId: "marketing" as const },
+  { templateId: "smaragd" as const, sampleId: "it" as const },
+  { templateId: "minimal" as const, sampleId: "fris-diplomas" as const },
+];
 
 export default function HomePage() {
   return (
@@ -113,17 +113,16 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="mt-8 grid gap-8 md:grid-cols-3">
-            {templateIds.map((id) => {
-              const meta = templates[id].meta;
-              const sample = samplesByTemplate[id];
-              const cv = getSample(sample.sampleId);
+            {featured.map(({ templateId, sampleId }) => {
+              const meta = templates[templateId].meta;
+              const cv = getSample(sampleId);
               return (
                 <Link
-                  key={id}
-                  href={`/szerkeszto?template=${id}`}
+                  key={templateId}
+                  href={`/szerkeszto?template=${templateId}`}
                   className="group flex flex-col gap-3"
                 >
-                  <TemplateThumb templateId={id} cv={cv} accent={sample.accent} />
+                  <TemplateThumb templateId={templateId} cv={cv} accent={meta.defaultAccent} />
                   <div>
                     <h3 className="text-base font-semibold text-zinc-950 group-hover:text-accent">
                       {meta.name}

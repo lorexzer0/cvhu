@@ -3,19 +3,15 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { templates, templateIds } from "@/components/templates/registry";
 import { TemplateThumb } from "@/components/site/TemplateThumb";
-import { getSample } from "@/lib/samples";
+import { getSample, type SampleId } from "@/lib/samples";
 
 export const metadata: Metadata = {
   title: "Ingyenes magyar önéletrajz sablonok",
   description:
-    "Háromféle ingyenes, ATS-barát önéletrajz sablon: Klasszikus, Modern, Minimal. Válassz, és kezdj neki — regisztráció nélkül.",
+    "Tizenhárom ingyenes, ATS-barát magyar önéletrajz sablon — Klasszikustól Kreatívig. Válassz, és kezdj neki regisztráció nélkül.",
 };
 
-const samplesByTemplate = {
-  klasszikus: { sampleId: "marketing" as const, accent: "#7f1d1d" },
-  modern: { sampleId: "it" as const, accent: "#1e3a8a" },
-  minimal: { sampleId: "fris-diplomas" as const, accent: "#0f766e" },
-};
+const sampleRotation: SampleId[] = ["marketing", "it", "fris-diplomas"];
 
 export default function TemplatesPage() {
   return (
@@ -25,24 +21,24 @@ export default function TemplatesPage() {
           Sablonok
         </h1>
         <p className="mt-2 max-w-2xl text-zinc-600">
-          Mindhárom sablon ingyenes, vízjel nélkül letölthető. Bármikor válthatsz közöttük a szerkesztőben — az adataid megmaradnak.
+          Tizenhárom ingyenes sablon. Bármelyik letölthető vízjel nélkül, és a szerkesztőben bármikor válthatsz közöttük — az adataid megmaradnak.
         </p>
       </header>
 
       <div className="grid gap-8 md:grid-cols-3">
-        {templateIds.map((id) => {
+        {templateIds.map((id, idx) => {
           const meta = templates[id].meta;
-          const sample = samplesByTemplate[id];
-          const cv = getSample(sample.sampleId);
+          const sampleId = sampleRotation[idx % sampleRotation.length];
+          const cv = getSample(sampleId);
           return (
             <article key={id} className="flex flex-col gap-4">
-              <TemplateThumb templateId={id} cv={cv} accent={sample.accent} />
+              <TemplateThumb templateId={id} cv={cv} accent={meta.defaultAccent} />
               <div>
                 <h2 className="text-lg font-semibold text-zinc-950">{meta.name}</h2>
                 <p className="mt-1 text-sm text-zinc-600">{meta.description}</p>
               </div>
               <Link
-                href={`/szerkeszto?template=${id}`}
+                href={`/szerkeszto?template=${id}&accent=${encodeURIComponent(meta.defaultAccent)}`}
                 className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground transition hover:opacity-90"
               >
                 Próbáld ki

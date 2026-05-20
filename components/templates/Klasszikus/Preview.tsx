@@ -9,8 +9,8 @@ export function KlasszikusPreview({ cv, theme }: TemplateProps) {
 
   return (
     <article
-      className="bg-white px-12 py-12 text-[11px] leading-relaxed text-zinc-900"
-      style={{ ["--tpl-accent" as never]: theme.accent }}
+      className="min-h-[1123px] bg-white px-12 py-12 text-[11px] leading-relaxed text-zinc-900"
+      style={{ ["--tpl-accent" as never]: theme.accent, aspectRatio: "210 / 297" }}
     >
       <header className="border-b-2 pb-4" style={{ borderColor: theme.accent }}>
         <h1 className="text-3xl font-semibold tracking-tight text-zinc-950">{name}</h1>

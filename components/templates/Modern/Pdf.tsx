@@ -11,8 +11,9 @@ const styles = StyleSheet.create({
     width: "34%",
     padding: 22,
     color: "#ffffff",
+    height: "100%",
   },
-  main: { width: "66%", padding: 28, lineHeight: 1.5 },
+  main: { width: "66%", padding: 28, lineHeight: 1.5, height: "100%" },
   photo: { width: 90, height: 90, borderRadius: 45, marginBottom: 14 },
   sidebarTitle: {
     fontSize: 9,

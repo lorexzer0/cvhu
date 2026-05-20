@@ -10,7 +10,7 @@ export function MinimalPreview({ cv, theme }: TemplateProps) {
   );
 
   return (
-    <article className="bg-white px-14 py-16 text-[11px] leading-relaxed text-zinc-900">
+    <article className="min-h-[1123px] bg-white px-14 py-16 text-[11px] leading-relaxed text-zinc-900" style={{ aspectRatio: "210 / 297" }}>
       <header className="text-center">
         <h1
           className="text-4xl font-light tracking-tight"

@@ -7,9 +7,7 @@ services:
     container_name: cvhu
     restart: unless-stopped
     ports:
-      # Host port chosen to avoid the user's existing VPS bindings
-      # (3000, 3030, 3050, 3456, 4318, 5050, 5432, 5433, 9000, 16686, 30001, 30003-4, 40000-1)
-      - "3001:3000"
+      - "${HOST_PORT:-3000}:3000"
     environment:
       NODE_ENV: production
       NEXT_TELEMETRY_DISABLED: "1"

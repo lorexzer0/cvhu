@@ -1,5 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, FileDown, Lock, Sparkles } from "lucide-react";
+import { templates, templateIds } from "@/components/templates/registry";
+import { TemplateThumb } from "@/components/site/TemplateThumb";
+import { Faq } from "@/components/site/Faq";
+import { getSample } from "@/lib/samples";
 
 const steps = [
   {
@@ -36,6 +40,12 @@ const benefits = [
     body: "A sablonok átmennek a HR-rendszerek automatikus szűrésén.",
   },
 ];
+
+const samplesByTemplate = {
+  klasszikus: { sampleId: "marketing" as const, accent: "#7f1d1d" },
+  modern: { sampleId: "it" as const, accent: "#1e3a8a" },
+  minimal: { sampleId: "fris-diplomas" as const, accent: "#0f766e" },
+};
 
 export default function HomePage() {
   return (
@@ -91,6 +101,44 @@ export default function HomePage() {
 
       <section className="border-t border-zinc-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl">
+              Sablonok
+            </h2>
+            <Link
+              href="/sablonok"
+              className="text-sm font-medium text-accent transition hover:opacity-80"
+            >
+              Az összes →
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-8 md:grid-cols-3">
+            {templateIds.map((id) => {
+              const meta = templates[id].meta;
+              const sample = samplesByTemplate[id];
+              const cv = getSample(sample.sampleId);
+              return (
+                <Link
+                  key={id}
+                  href={`/szerkeszto?template=${id}`}
+                  className="group flex flex-col gap-3"
+                >
+                  <TemplateThumb templateId={id} cv={cv} accent={sample.accent} />
+                  <div>
+                    <h3 className="text-base font-semibold text-zinc-950 group-hover:text-accent">
+                      {meta.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-zinc-600">{meta.description}</p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-zinc-200 bg-zinc-50">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl">
             Miért minket válassz?
           </h2>
@@ -114,6 +162,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <Faq />
     </div>
   );
 }

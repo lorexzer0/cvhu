@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { useCvStore } from "@/store/cv-store";
 import { Button } from "@/components/ui/Button";
@@ -15,6 +15,7 @@ import { OtherSection } from "./OtherSection";
 import { LivePreview } from "./LivePreview";
 import { TemplatePicker } from "./TemplatePicker";
 import { ThemePicker } from "./ThemePicker";
+import { UrlPrefill } from "./UrlPrefill";
 
 export function EditorShell() {
   const hydrated = useCvStore((s) => s.hydrated);
@@ -39,6 +40,9 @@ export function EditorShell() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6">
+      <Suspense fallback={null}>
+        <UrlPrefill />
+      </Suspense>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-zinc-950">Szerkesztő</h1>

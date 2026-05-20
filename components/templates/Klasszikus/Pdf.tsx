@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
   position: { fontWeight: 600, color: "#09090b" },
   companyText: { color: "#52525b" },
   dates: { fontSize: 8.5, color: "#71717a" },
-  italic: { fontSize: 8.5, color: "#71717a", fontStyle: "italic" },
+  italic: { fontSize: 8.5, color: "#71717a" },
   bullet: { flexDirection: "row", marginTop: 1 },
   bulletDot: { width: 8, fontSize: 9 },
   bulletText: { flex: 1 },

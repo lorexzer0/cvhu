@@ -51,6 +51,7 @@ type CvStore = {
   setAccent: (color: string) => void;
 
   loadSample: () => void;
+  setCv: (cv: Cv) => void;
   reset: () => void;
   exportJson: () => string;
   importJson: (json: string) => { ok: true } | { ok: false; error: string };
@@ -107,6 +108,7 @@ export const useCvStore = create<CvStore>()(
       setAccent: (color) => set((state) => ({ ui: { ...state.ui, accent: color } })),
 
       loadSample: () => set({ cv: sampleCv() }),
+      setCv: (cv) => set({ cv }),
       reset: () => set({ cv: emptyCv() }),
 
       exportJson: () => JSON.stringify(get().cv, null, 2),

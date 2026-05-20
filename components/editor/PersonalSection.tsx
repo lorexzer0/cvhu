@@ -4,6 +4,7 @@ import { useCvStore } from "@/store/cv-store";
 import { Input } from "@/components/ui/Input";
 import { Label } from "@/components/ui/Label";
 import { Section } from "./Section";
+import { PhotoUploader } from "./PhotoUploader";
 
 export function PersonalSection() {
   const personal = useCvStore((s) => s.cv.personal);
@@ -85,6 +86,9 @@ export function PersonalSection() {
             onChange={(e) => updatePersonal({ linkedin: e.target.value })}
             placeholder="linkedin.com/in/annakovacs"
           />
+        </div>
+        <div className="sm:col-span-2">
+          <PhotoUploader />
         </div>
       </div>
     </Section>

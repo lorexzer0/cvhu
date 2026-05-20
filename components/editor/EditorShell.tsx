@@ -14,6 +14,7 @@ import { LanguagesSection } from "./LanguagesSection";
 import { OtherSection } from "./OtherSection";
 import { LivePreview } from "./LivePreview";
 import { TemplatePicker } from "./TemplatePicker";
+import { ThemePicker } from "./ThemePicker";
 
 export function EditorShell() {
   const hydrated = useCvStore((s) => s.hydrated);
@@ -59,6 +60,7 @@ export function EditorShell() {
         <div className="hidden lg:block">
           <div className="sticky top-6 space-y-3">
             <TemplatePicker />
+            <ThemePicker />
             <LivePreview />
           </div>
         </div>
@@ -82,6 +84,7 @@ export function EditorShell() {
           </div>
           <div className="flex-1 space-y-3 overflow-y-auto bg-white p-4">
             <TemplatePicker />
+            <ThemePicker />
             <LivePreview />
           </div>
         </div>

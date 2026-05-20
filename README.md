@@ -1,4 +1,4 @@
-# CVHun — Magyar önéletrajz készítő
+# cvhu.hu — Magyar önéletrajz készítő
 
 A free, no-signup, no-tracking Hungarian CV builder. Fill in a form, see the CV render live, pick a template + color, download a clean PDF. That's the whole product.
 

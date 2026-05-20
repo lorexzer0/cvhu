@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const baseUrl = "https://cvhun.app";
+const baseUrl = "https://cvhu.hu";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

@@ -57,7 +57,7 @@ type CvStore = {
   importJson: (json: string) => { ok: true } | { ok: false; error: string };
 };
 
-const STORAGE_KEY = "cvhun:cv:v1";
+const STORAGE_KEY = "cvhu:cv:v1";
 
 export const useCvStore = create<CvStore>()(
   persist(

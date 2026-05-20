@@ -1,4 +1,4 @@
-# CVHun docs
+# cvhu.hu docs
 
 Project documentation. The high-level vision and coding standards live in [`../CLAUDE.md`](../CLAUDE.md). This folder breaks the work into phases and captures the architecture.
 

@@ -14,7 +14,7 @@ export function Header() {
         <Link href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
           <FileText className="size-5 text-accent" aria-hidden />
           <span>
-            CV<span className="text-accent">Hun</span>
+            cv<span className="text-accent">hu</span><span className="text-zinc-400">.hu</span>
           </span>
         </Link>
         <nav className="flex items-center gap-1 text-sm">

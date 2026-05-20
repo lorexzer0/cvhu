@@ -92,7 +92,7 @@ A small set of accent colors (preset palette + custom hex picker). Templates app
 
 ## Persistence
 
-- `localStorage` key: `cvhun:cv:v1`
+- `localStorage` key: `cvhu:cv:v1`
 - On mount, hydrate from `localStorage`. If missing or invalid (schema parse fails), fall back to empty CV.
 - Debounced autosave (500ms) on every store change.
 - Schema version bumps mean migration; today we only have v1.

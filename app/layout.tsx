@@ -12,8 +12,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "CVHun — Ingyenes magyar önéletrajz készítő",
-    template: "%s · CVHun",
+    default: "cvhu — Ingyenes magyar önéletrajz készítő",
+    template: "%s · cvhu",
   },
   description:
     "Készítsd el a magyar önéletrajzodat ingyen, regisztráció nélkül. Több sablon, élő előnézet, letöltés PDF-ben.",
@@ -25,11 +25,11 @@ export const metadata: Metadata = {
     "magyar önéletrajz",
     "önéletrajz sablon",
   ],
-  authors: [{ name: "CVHun" }],
+  authors: [{ name: "cvhu" }],
   openGraph: {
     type: "website",
     locale: "hu_HU",
-    title: "CVHun — Ingyenes magyar önéletrajz készítő",
+    title: "cvhu — Ingyenes magyar önéletrajz készítő",
     description:
       "Ingyenes magyar önéletrajz készítő. Élő előnézet, több sablon, letöltés PDF-ben — regisztráció nélkül.",
   },

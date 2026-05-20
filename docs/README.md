@@ -13,5 +13,6 @@ Project documentation. The high-level vision and coding standards live in [`../C
 - [phase-5-launch.md](phase-5-launch.md) — marketing pages, sample CVs, SEO, sitemap
 - [phase-6-more-templates.md](phase-6-more-templates.md) — 10 more vibrant templates + Modern sidebar fix
 - [phase-7-fixes-and-large-screens.md](phase-7-fixes-and-large-screens.md) — Karton PDF fix, preview clipping fix, wide-screen layout
+- [phase-8-docker.md](phase-8-docker.md) — Docker image + docker-compose for VPS deployment
 
 Each phase doc states **goal**, **scope**, **deliverables**, **out of scope**. After a phase is built, the doc is updated to reflect what actually shipped.

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FileText } from "lucide-react";
+import Image from "next/image";
 
 const navLinks = [
   { href: "/szerkeszto", label: "Szerkesztő" },
@@ -12,9 +12,10 @@ export function Header() {
     <header className="border-b border-zinc-200 bg-white">
       <div className="mx-auto flex h-16 max-w-[1800px] items-center justify-between px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-          <FileText className="size-5 text-accent" aria-hidden />
+          <Image src="/logo.png" alt="" width={28} height={28} priority className="size-7" />
           <span>
-            cv<span className="text-accent">hu</span><span className="text-zinc-400">.hu</span>
+            cv<span className="text-accent">hu</span>
+            <span className="text-zinc-400">.hu</span>
           </span>
         </Link>
         <nav className="flex items-center gap-1 text-sm">

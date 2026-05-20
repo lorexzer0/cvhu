@@ -1,65 +1,119 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, FileDown, Lock, Sparkles } from "lucide-react";
 
-export default function Home() {
+const steps = [
+  {
+    n: "1",
+    title: "Töltsd ki az adataidat",
+    body: "Egy egyszerű űrlapba beírod a tapasztalataidat, tanulmányaidat és készségeidet.",
+  },
+  {
+    n: "2",
+    title: "Válassz sablont és színt",
+    body: "Háromféle sablon és több színkombináció közül választhatsz. Bármikor válthatsz.",
+  },
+  {
+    n: "3",
+    title: "Letöltöd PDF-ben",
+    body: "Egy kattintással letöltöd a profi minőségű PDF-et. Nincs vízjel, nincs regisztráció.",
+  },
+];
+
+const benefits = [
+  {
+    icon: FileDown,
+    title: "Tényleg ingyenes",
+    body: "Nincs „Pro” verzió, nincs vízjel, nincs rejtett ár. Soha.",
+  },
+  {
+    icon: Lock,
+    title: "Privát adatkezelés",
+    body: "Az adataid a böngésződben maradnak. Nincs szerver, nincs követés.",
+  },
+  {
+    icon: Sparkles,
+    title: "ATS-barát sablonok",
+    body: "A sablonok átmennek a HR-rendszerek automatikus szűrésén.",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex flex-col">
+      <section className="border-b border-zinc-200 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-20 sm:px-6 sm:py-28">
+          <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
+            Ingyenes · Regisztráció nélkül · Adataid nálad maradnak
+          </span>
+          <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl">
+            Készítsd el a magyar önéletrajzodat ingyen — pár perc alatt.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="max-w-2xl text-lg text-zinc-600">
+            Töltsd ki az űrlapot, nézd élőben, hogyan formálódik az önéletrajzod, és töltsd le PDF-ben.
+            Nincs fizetős verzió, nincs vízjel, nincs felhasználói fiók.
           </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/szerkeszto"
+              className="inline-flex h-11 items-center gap-2 rounded-md bg-accent px-5 text-sm font-medium text-accent-foreground transition hover:opacity-90"
+            >
+              Készítsd el most
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+            <Link
+              href="/sablonok"
+              className="inline-flex h-11 items-center rounded-md border border-zinc-300 bg-white px-5 text-sm font-medium text-zinc-900 transition hover:bg-zinc-50"
+            >
+              Sablonok megtekintése
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="bg-zinc-50">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl">
+            Hogyan működik?
+          </h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            {steps.map((step) => (
+              <div key={step.n} className="rounded-lg border border-zinc-200 bg-white p-6">
+                <div className="flex size-8 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-accent">
+                  {step.n}
+                </div>
+                <h3 className="mt-4 text-lg font-semibold text-zinc-950">{step.title}</h3>
+                <p className="mt-2 text-sm text-zinc-600">{step.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
+      </section>
+
+      <section className="border-t border-zinc-200 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl">
+            Miért minket válassz?
+          </h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            {benefits.map((b) => (
+              <div key={b.title} className="flex flex-col gap-3">
+                <b.icon className="size-6 text-accent" aria-hidden />
+                <h3 className="text-lg font-semibold text-zinc-950">{b.title}</h3>
+                <p className="text-sm text-zinc-600">{b.body}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10">
+            <Link
+              href="/szerkeszto"
+              className="inline-flex h-11 items-center gap-2 rounded-md bg-accent px-5 text-sm font-medium text-accent-foreground transition hover:opacity-90"
+            >
+              Indítsd most
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

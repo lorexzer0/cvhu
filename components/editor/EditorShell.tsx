@@ -39,7 +39,7 @@ export function EditorShell() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6">
+    <div className="mx-auto w-full max-w-[1800px] px-4 py-6 sm:px-6">
       <Suspense fallback={null}>
         <UrlPrefill />
       </Suspense>
@@ -51,7 +51,7 @@ export function EditorShell() {
         <Toolbar />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] xl:grid-cols-[minmax(0,520px)_minmax(0,1fr)]">
         <div className="space-y-4">
           <PersonalSection />
           <SummarySection />

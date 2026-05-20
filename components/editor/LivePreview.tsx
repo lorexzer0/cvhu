@@ -57,7 +57,7 @@ export function LivePreview() {
       ) : null}
       <div
         id="cv-preview-print-area"
-        className="max-h-[calc(100vh-12rem)] overflow-y-auto"
+        className="max-h-[calc(100vh-12rem)] overflow-y-auto [scrollbar-gutter:stable]"
       >
         <Preview cv={cv} theme={{ accent }} />
       </div>

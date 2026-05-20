@@ -12,5 +12,6 @@ Project documentation. The high-level vision and coding standards live in [`../C
 - [phase-4-export.md](phase-4-export.md) — PDF download, color picker, photo upload, mobile polish
 - [phase-5-launch.md](phase-5-launch.md) — marketing pages, sample CVs, SEO, sitemap
 - [phase-6-more-templates.md](phase-6-more-templates.md) — 10 more vibrant templates + Modern sidebar fix
+- [phase-7-fixes-and-large-screens.md](phase-7-fixes-and-large-screens.md) — Karton PDF fix, preview clipping fix, wide-screen layout
 
 Each phase doc states **goal**, **scope**, **deliverables**, **out of scope**. After a phase is built, the doc is updated to reflect what actually shipped.

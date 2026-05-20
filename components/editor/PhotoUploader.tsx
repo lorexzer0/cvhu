@@ -84,7 +84,7 @@ export function PhotoUploader() {
       />
       {error ? <p className="mt-2 text-xs text-red-600">{error}</p> : null}
       <p className="mt-1 text-[10.5px] text-zinc-500">
-        A kép a böngésződben marad. A Modern és Minimal sablon használja.
+        A kép a böngésződben marad kizárólag.
       </p>
     </div>
   );

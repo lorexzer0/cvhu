@@ -15,7 +15,7 @@ const sampleRotation: SampleId[] = ["marketing", "it", "fris-diplomas"];
 
 export default function TemplatesPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+    <div className="mx-auto w-full max-w-[1400px] px-4 py-16 sm:px-6">
       <header className="mb-10">
         <h1 className="text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl">
           Sablonok
@@ -25,7 +25,7 @@ export default function TemplatesPage() {
         </p>
       </header>
 
-      <div className="grid gap-8 md:grid-cols-3">
+      <div className="grid gap-8 md:grid-cols-3 xl:grid-cols-4">
         {templateIds.map((id, idx) => {
           const meta = templates[id].meta;
           const sampleId = sampleRotation[idx % sampleRotation.length];

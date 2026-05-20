@@ -10,8 +10,9 @@ const styles = StyleSheet.create({
   card: { backgroundColor: "#ffffff", borderWidth: 0.5, borderColor: "#e4e4e7", borderRadius: 8, padding: 16, marginBottom: 10 },
   headerCard: { backgroundColor: "#ffffff", borderWidth: 0.5, borderColor: "#e4e4e7", borderRadius: 8, padding: 20, marginBottom: 12 },
   headerRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" },
-  name: { fontSize: 24, fontWeight: "bold", color: "#09090b" },
-  title: { fontSize: 12, fontWeight: 600, marginTop: 3 },
+  headerText: { flex: 1, paddingRight: 12 },
+  name: { fontSize: 22, fontWeight: "bold", color: "#09090b", lineHeight: 1.2, marginBottom: 4 },
+  title: { fontSize: 11, fontWeight: 600, lineHeight: 1.3 },
   photo: { width: 70, height: 70, borderRadius: 6 },
   contact: { fontSize: 9, color: "#52525b", marginTop: 10 },
   cardTitle: { fontSize: 8.5, fontWeight: "bold", textTransform: "uppercase", letterSpacing: 2.5, marginBottom: 6 },
@@ -39,7 +40,7 @@ export function KartonPdf({ cv, theme }: TemplateProps) {
       <Page size="A4" style={styles.page}>
         <View style={styles.headerCard}>
           <View style={styles.headerRow}>
-            <View>
+            <View style={styles.headerText}>
               <Text style={styles.name}>{name}</Text>
               {personal.title ? <Text style={[styles.title, { color: theme.accent }]}>{personal.title}</Text> : null}
             </View>

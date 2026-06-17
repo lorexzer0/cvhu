@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { getTemplate } from "@/components/templates/registry";
 import { buildPdfBlob } from "@/components/templates/build-pdf";
 import { pdfFilename } from "@/lib/filename";
+import { track } from "@/lib/track";
 
 export function LivePreview() {
   const cv = useCvStore((s) => s.cv);
@@ -29,6 +30,7 @@ export function LivePreview() {
       document.body.appendChild(a);
       a.click();
       a.remove();
+      track("pdf");
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Nem sikerült létrehozni a PDF-et.");

@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { Download, FileUp, RotateCcw, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useCvStore } from "@/store/cv-store";
+import { track } from "@/lib/track";
 
 export function Toolbar() {
   const loadSample = useCvStore((s) => s.loadSample);
@@ -11,6 +12,11 @@ export function Toolbar() {
   const exportJson = useCvStore((s) => s.exportJson);
   const importJson = useCvStore((s) => s.importJson);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  function handleLoadSample() {
+    loadSample();
+    track("sample");
+  }
 
   function handleReset() {
     if (window.confirm("Biztos törlöd az összes adatot? Ez nem visszavonható.")) {
@@ -43,7 +49,7 @@ export function Toolbar() {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Button variant="secondary" size="sm" onClick={loadSample}>
+      <Button variant="secondary" size="sm" onClick={handleLoadSample}>
         <Sparkles className="size-4" aria-hidden /> Mintaadat
       </Button>
       <Button variant="secondary" size="sm" onClick={handleExport}>

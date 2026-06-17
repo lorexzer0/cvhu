@@ -14,6 +14,11 @@ export function Footer() {
           <Link href="/peldak" className="hover:text-zinc-900">Példák</Link>
         </nav>
       </div>
+      <div className="mx-auto max-w-[1800px] px-4 pb-8 sm:px-6">
+        <p className="text-xs text-zinc-400">
+          Anonim, összesített látogatottsági statisztikát vezetünk — sütik és személyes azonosítás nélkül.
+        </p>
+      </div>
     </footer>
   );
 }

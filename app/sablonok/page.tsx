@@ -43,11 +43,15 @@ export default function TemplatesPage() {
           const cv = getSample(sampleId);
           return (
             <article key={id} className="flex flex-col gap-4">
-              <TemplateThumb templateId={id} cv={cv} accent={meta.defaultAccent} />
-              <div>
-                <h2 className="text-lg font-semibold text-zinc-950">{meta.name}</h2>
-                <p className="mt-1 text-sm text-zinc-600">{meta.description}</p>
-              </div>
+              <Link href={`/sablonok/${id}`} className="group flex flex-col gap-4">
+                <TemplateThumb templateId={id} cv={cv} accent={meta.defaultAccent} />
+                <div>
+                  <h2 className="text-lg font-semibold text-zinc-950 group-hover:text-accent">
+                    {meta.name}
+                  </h2>
+                  <p className="mt-1 text-sm text-zinc-600">{meta.description}</p>
+                </div>
+              </Link>
               <Link
                 href={`/szerkeszto?template=${id}&accent=${encodeURIComponent(meta.defaultAccent)}`}
                 className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground transition hover:opacity-90"

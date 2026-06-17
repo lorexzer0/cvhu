@@ -36,14 +36,18 @@ export default function ExamplesPage() {
           const cv = getSample(s.id);
           return (
             <article key={s.id} className="flex flex-col gap-4">
-              <TemplateThumb templateId={s.templateId} cv={cv} accent={s.accent} />
-              <div>
-                <p className="text-[11px] font-medium uppercase tracking-wider text-accent">
-                  {s.role}
-                </p>
-                <h2 className="mt-1 text-lg font-semibold text-zinc-950">{s.title}</h2>
-                <p className="mt-1 text-sm text-zinc-600">{s.description}</p>
-              </div>
+              <Link href={`/peldak/${s.id}`} className="group flex flex-col gap-4">
+                <TemplateThumb templateId={s.templateId} cv={cv} accent={s.accent} />
+                <div>
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-accent">
+                    {s.role}
+                  </p>
+                  <h2 className="mt-1 text-lg font-semibold text-zinc-950 group-hover:text-accent">
+                    {s.title}
+                  </h2>
+                  <p className="mt-1 text-sm text-zinc-600">{s.description}</p>
+                </div>
+              </Link>
               <Link
                 href={`/szerkeszto?sample=${s.id}&template=${s.templateId}&accent=${encodeURIComponent(s.accent)}`}
                 className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground transition hover:opacity-90"

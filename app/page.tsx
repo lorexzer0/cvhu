@@ -2,7 +2,9 @@ import Link from "next/link";
 import { ArrowRight, FileDown, Lock, Sparkles } from "lucide-react";
 import { templates } from "@/components/templates/registry";
 import { TemplateThumb } from "@/components/site/TemplateThumb";
-import { Faq } from "@/components/site/Faq";
+import { Faq, faqs } from "@/components/site/Faq";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqPageLd } from "@/lib/structured-data";
 import { getSample } from "@/lib/samples";
 
 const steps = [
@@ -50,6 +52,7 @@ const featured = [
 export default function HomePage() {
   return (
     <div className="flex flex-col">
+      <JsonLd data={faqPageLd(faqs)} />
       <section className="border-b border-zinc-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-20 sm:px-6 sm:py-28">
           <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">

@@ -1,4 +1,6 @@
-const faqs = [
+// Exported so the FAQPage JSON-LD on the landing page stays in sync with the
+// rendered accordion — one source of truth for both.
+export const faqs = [
   {
     q: "Tényleg ingyenes?",
     a: "Igen. Soha nem lesz fizetős verzió, vízjel vagy „prémium” sablon. A forrás nyílt és bárki használhatja.",

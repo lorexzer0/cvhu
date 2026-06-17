@@ -3,16 +3,25 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { sampleMetas, getSample } from "@/lib/samples";
 import { TemplateThumb } from "@/components/site/TemplateThumb";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
-  title: "Önéletrajz példák",
+  title: "Önéletrajz minták és példák",
   description:
-    "Kitöltött magyar önéletrajz minták IT, marketing és friss diplomás pozíciókra. Egy kattintással betölthetők a szerkesztőbe.",
+    "Kitöltött magyar önéletrajz minták IT, marketing és friss diplomás pozíciókra. Egy kattintással betölthetők a szerkesztőbe, ingyen.",
+  alternates: { canonical: "/peldak" },
 };
 
 export default function ExamplesPage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Főoldal", path: "/" },
+          { name: "Példák", path: "/peldak" },
+        ])}
+      />
       <header className="mb-10">
         <h1 className="text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl">
           Példák

@@ -3,12 +3,17 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { templates, templateIds } from "@/components/templates/registry";
 import { TemplateThumb } from "@/components/site/TemplateThumb";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbLd } from "@/lib/structured-data";
 import { getSample, type SampleId } from "@/lib/samples";
 
+// Derived from the registry so the count never drifts from reality.
+const templateCount = templateIds.length;
+
 export const metadata: Metadata = {
-  title: "Ingyenes magyar önéletrajz sablonok",
-  description:
-    "Tizenhárom ingyenes, ATS-barát magyar önéletrajz sablon — Klasszikustól Kreatívig. Válassz, és kezdj neki regisztráció nélkül.",
+  title: `${templateCount} ingyenes önéletrajz sablon`,
+  description: `${templateCount} ingyenes, ATS-barát magyar önéletrajz sablon — Klasszikustól Kreatívig. Válassz, és kezdj neki regisztráció nélkül, letöltés PDF-ben.`,
+  alternates: { canonical: "/sablonok" },
 };
 
 const sampleRotation: SampleId[] = ["marketing", "it", "fris-diplomas"];
@@ -16,12 +21,18 @@ const sampleRotation: SampleId[] = ["marketing", "it", "fris-diplomas"];
 export default function TemplatesPage() {
   return (
     <div className="mx-auto w-full max-w-[1400px] px-4 py-16 sm:px-6">
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Főoldal", path: "/" },
+          { name: "Sablonok", path: "/sablonok" },
+        ])}
+      />
       <header className="mb-10">
         <h1 className="text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl">
           Sablonok
         </h1>
         <p className="mt-2 max-w-2xl text-zinc-600">
-          Tizenhárom ingyenes sablon. Bármelyik letölthető vízjel nélkül, és a szerkesztőben bármikor válthatsz közöttük — az adataid megmaradnak.
+          {templateCount} ingyenes sablon. Bármelyik letölthető vízjel nélkül, és a szerkesztőben bármikor válthatsz közöttük — az adataid megmaradnak.
         </p>
       </header>
 
